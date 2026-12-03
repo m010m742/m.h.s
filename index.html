@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>M.H.S MOTOR</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- INTRO -->
+    <div class="intro-screen" id="introScreen">
+
+        <div class="intro-title" id="introTitle">
+            <h1>M.H.S MOTOR</h1>
+        </div>
+
+        <div class="video-wrapper">
+
+            <video id="introVideo" muted playsinline preload="auto">
+                <source src="videos/intro-cars.mp4" type="video/mp4">
+            </video>
+
+            <button id="skipIntro">SKIP</button>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainWebsite">
+
+        <header class="header">
+            <h2>M.H.S <span>MOTOR</span></h2>
+        </header>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">THE WORLD OF AUTOMOTIVE</span>
+
+                <h1>
+                    DISCOVER THE
+                    <span>WORLD OF CARS</span>
+                </h1>
+
+                <p>
+                    اكتشف عالم السيارات، وتعرّف على أشهر الشركات
+                    وأقوى الموديلات وتاريخ صناعة السيارات.
+                </p>
+
+                <a href="#companies" class="hero-button">
+                    EXPLORE CARS
+                    <span>→</span>
+                </a>
+
+            </div>
+
+
+            <div class="hero-bottom">
+                <span>PERFORMANCE</span>
+                <span>DESIGN</span>
+                <span>INNOVATION</span>
+            </div>
+
+        </section>
+
+        <section class="companies" id="companies">
+
+            <h2>شركات السيارات</h2>
+
+            <p class="section-description">
+                اختر الشركة لاكتشاف عالمها وتاريخها
+            </p>
+
+            <div class="companies-grid">
+                <a href="mercedes.html" style="text-decoration: none; color: inherit;">
+                    <div class="company-card">
+                        <img src="images/mercedes.png.jpeg" alt="Mercedes-Benz">
+                        <h3>MERCEDES-BENZ</h3>
+                    </div>
+                </a>
+                <div class="company-card">
+                    <img src="images/bmw.png.jpeg" alt="BMW">
+                    <h3>BMW</h3>
+                </div>
+
+                <div class="company-card">
+                    <img src="images/toyota.png.jpeg" alt="Toyota">
+                    <h3>TOYOTA</h3>
+                </div>
+
+                <div class="company-card">
+                    <img src="images/honda.png.jpeg" alt="Honda">
+                    <h3>HONDA</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>M.H.S MOTOR © 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
