@@ -8,12 +8,22 @@
 
 html {
     scroll-behavior: smooth;
+    width: 100%;
+    overflow-x: hidden;
 }
 
 body {
     background: #080808;
     color: #ffffff;
-    font-family: Arial, sans-serif;
+    font-family: 'Cairo', sans-serif;
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img,
+video {
+    max-width: 100%;
 }
 
 /* INTRO SCREEN */
@@ -121,16 +131,96 @@ body {
     padding: 25px 8%;
     background: #101010;
     border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+
+    /* ترتيب العنوان والأزرار */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .header h2 {
     color: #ffffff;
     font-size: 25px;
     letter-spacing: 2px;
+    text-align: center;
 }
 
 .header span {
     color: #d4af37;
+}
+
+/* HEADER BUTTONS */
+
+.mhs-header-buttons {
+    display: flex;
+    flex-direction: row;
+    direction: rtl;
+    justify-content: flex-start;
+    align-items: center;
+
+    width: 100%;
+    gap: 22px;
+    margin-top: 18px;
+    padding: 0;
+
+    flex-wrap: wrap;
+}
+
+.mhs-nav-button {
+    background: transparent;
+    color: #d6b56d;
+    border: 1px solid #b89450;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.mhs-nav-button:hover {
+    background: #c5a15b;
+    color: #111111;
+}
+
+.mhs-nav-button span {
+    font-size: 20px;
+}
+
+/* SEARCH PANEL */
+
+.mhs-search-panel {
+    display: none;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+    background: #151515;
+    border: 1px solid #b89450;
+    border-radius: 12px;
+}
+
+.mhs-search-panel.active {
+    display: block;
+}
+
+.mhs-search-panel input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #b89450;
+    border-radius: 8px;
+    outline: none;
+    background: #080808;
+    color: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+}
+
+.mhs-search-panel p {
+    color: #c5a15b;
+    margin-top: 12px;
+    margin-bottom: 0;
 }
 
 /* HERO */
@@ -240,35 +330,6 @@ body {
     letter-spacing: 3px;
 }
 
-@media (max-width: 600px) {
-    .hero {
-        min-height: auto;
-        padding: 65px 18px;
-    }
-
-    .hero-label {
-        font-size: 10px;
-        letter-spacing: 3px;
-    }
-
-    .hero-content p {
-        font-size: 16px;
-    }
-
-    .hero-image {
-        margin-top: 35px;
-    }
-
-    .hero-bottom {
-        gap: 18px;
-    }
-
-    .hero-bottom span {
-        font-size: 10px;
-        letter-spacing: 1px;
-    }
-}
-
 /* COMPANIES */
 
 .companies {
@@ -322,10 +383,22 @@ body {
 }
 
 .company-card img {
-    width: 110px;
-    height: 110px;
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 280px;
     object-fit: contain;
-    margin-bottom: 20px;
+    margin: 0 auto 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #252525, #111);
+    filter: drop-shadow(0 8px 12px rgba(214, 181, 109, 0.2));
+    transition: transform 0.4s ease;
+}
+
+.company-card img:hover {
+    transform: scale(1.06);
 }
 
 .company-card h3 {
@@ -341,37 +414,6 @@ body {
     background: #101010;
     border-top: 1px solid #292929;
     color: #999999;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-    .header {
-        padding: 20px;
-    }
-
-    .companies {
-        padding: 40px 15px;
-    }
-
-    .companies-grid {
-        gap: 12px;
-    }
-
-    .company-card {
-        min-height: 180px;
-        padding: 15px 8px;
-    }
-
-    .company-card img {
-        width: 110px;
-        height: 85px;
-    }
-
-    .company-card h3 {
-        font-size: 15px;
-    }
 }
 
 /* SKIP INTRO BUTTON */
@@ -404,28 +446,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* RESPONSIVE BASE */
-
-html {
-    width: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    width: 100%;
-    margin: 0;
-    overflow-x: hidden;
-}
-
-img,
-video {
-    max-width: 100%;
-}
-
-body {
-    font-family: 'Cairo', sans-serif;
-}
-
 /* FOUNDERS */
 
 .founders-grid {
@@ -453,12 +473,6 @@ body {
     color: #eee;
     line-height: 1.8;
     margin: 8px 0;
-}
-
-@media (max-width: 600px) {
-    .founders-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* BACK BUTTON */
@@ -537,34 +551,7 @@ a.back-button:hover {
     }
 }
 
-/* CAR IMAGES */
-
-.company-card img {
-    display: block;
-    width: 100%;
-    max-width: 420px;
-    height: 280px;
-    object-fit: contain;
-    margin: 0 auto 20px;
-    padding: 10px;
-    box-sizing: border-box;
-    border-radius: 15px;
-    background: linear-gradient(145deg, #252525, #111);
-    filter: drop-shadow(0 8px 12px rgba(214, 181, 109, 0.2));
-    transition: transform 0.4s ease;
-}
-
-.company-card img:hover {
-    transform: scale(1.06);
-}
-
-@media (max-width: 600px) {
-    .company-card img {
-        height: 220px;
-    }
-}
-
-/* CAR GRID - MERCEDES PAGE ONLY */
+/* CAR GRID */
 
 .companies-grid:has(.car-info) {
     display: grid;
@@ -594,18 +581,6 @@ a.back-button:hover {
     margin: 0;
 }
 
-/* CAR GRID ON MOBILE */
-
-@media (max-width: 600px) {
-    .companies-grid:has(.car-info) {
-        grid-template-columns: 1fr;
-    }
-
-    .companies-grid:has(.car-info) .company-card {
-        grid-column: span 1;
-    }
-}
-
 /* CAR INFORMATION */
 
 .car-info {
@@ -628,4 +603,626 @@ a.back-button:hover {
     font-size: 15px;
     line-height: 1.9;
     margin: 8px 0;
+}
+
+/* FOUNDER MODAL */
+
+.mhs-founder-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.88);
+    padding: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-items: center;
+    justify-content: center;
+}
+
+.mhs-founder-overlay.active {
+    display: flex;
+}
+
+.mhs-founder-card {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #111;
+    border: 1px solid #b89450;
+    border-radius: 16px;
+    padding: 30px;
+    color: white;
+    text-align: center;
+    animation: founderShow 0.3s ease;
+    margin: auto;
+}
+
+@keyframes founderShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mhs-close-button {
+    position: sticky;
+    top: 0;
+    float: left;
+    background: #111;
+    border: none;
+    color: #d6b56d;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 2;
+    line-height: 1;
+}
+
+.mhs-founder-icon {
+    width: 85px;
+    height: 85px;
+    margin: 10px auto 20px;
+    border: 2px solid #c5a15b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d6b56d;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.mhs-founder-label {
+    color: #c5a15b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.mhs-founder-card h2 {
+    color: #d6b56d;
+    margin: 12px 0 5px;
+    font-size: 27px;
+}
+
+.mhs-founder-role {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.mhs-founder-info {
+    display: grid;
+    gap: 12px;
+    text-align: right;
+}
+
+.mhs-founder-info div {
+    background: #1c1c1c;
+    border-right: 3px solid #c5a15b;
+    padding: 13px;
+    border-radius: 6px;
+}
+
+.mhs-founder-info span {
+    display: block;
+    color: #c5a15b;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.mhs-founder-info strong {
+    color: #eee;
+    font-size: 15px;
+}
+
+.mhs-founder-message {
+    margin-top: 22px;
+    padding: 17px;
+    background: #1a1a1a;
+    border-radius: 9px;
+    text-align: right;
+    line-height: 1.9;
+}
+
+.mhs-founder-message h3 {
+    color: #d6b56d;
+    margin-top: 0;
+}
+
+.mhs-founder-message p {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.mhs-founder-signature {
+    display: block;
+    color: #c5a15b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+/* PREVENT BACKGROUND SCROLL WHEN MODAL IS OPEN */
+
+body.founder-open {
+    overflow: hidden;
+}
+
+/* PREVENT TEXT SELECTION */
+
+body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* ALLOW INPUT TEXT SELECTION */
+
+input,
+textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 20px 15px;
+    }
+
+    .header h2 {
+        font-size: 23px;
+    }
+
+    .mhs-header-buttons {
+        justify-content: flex-start;
+        gap: 14px;
+        padding: 0 5px;
+        margin-top: 16px;
+    }
+
+    .mhs-nav-button {
+        padding: 9px 13px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 18px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-image {
+        margin-top: 35px;
+    }
+
+    .hero-bottom {
+        gap: 18px;
+    }
+
+    .hero-bottom span {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .companies {
+        padding: 40px 15px;
+    }
+
+    .companies-grid {
+        gap: 12px;
+    }
+
+    .company-card {
+        min-height: 180px;
+        padding: 15px 8px;
+    }
+
+    .company-card img {
+        height: 220px;
+    }
+
+    .company-card h3 {
+        font-size: 15px;
+    }
+
+    .founders-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .companies-grid:has(.car-info) {
+        grid-template-columns: 1fr;
+    }
+
+    .companies-grid:has(.car-info) .company-card {
+        grid-column: span 1;
+    }
+
+    .mhs-founder-overlay {
+        padding: 12px;
+    }
+
+    .mhs-founder-card {
+        max-height: 88vh;
+        max-height: 88dvh;
+        padding: 25px 17px;
+    }
+
+    .mhs-founder-info strong {
+        font-size: 14px;
+    }
+}
+
+/* FINAL FOUNDER MODAL FIX */
+
+.mhs-founder-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden !important;
+    padding: 15px;
+    overscroll-behavior: none;
+}
+
+.mhs-founder-overlay.active {
+    display: flex;
+}
+
+.mhs-founder-card {
+    width: 100%;
+    max-width: 540px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mhs-founder-card::-webkit-scrollbar,
+.mhs-founder-overlay::-webkit-scrollbar {
+    display: none;
+    width: 0;
+}
+
+body.founder-open {
+    overflow: hidden !important;
+    position: fixed !important;
+    width: 100%;
+}
+
+/* SEARCH RESULTS */
+
+.mhs-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.mhs-search-result {
+    display: block;
+    width: 100%;
+    padding: 18px 22px;
+    color: #d6b56d;
+    background: #151515;
+    border: 1px solid #b89545;
+    border-radius: 10px;
+    text-align: right;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.mhs-search-result:hover {
+    background: #252525;
+    border-color: #ffffff;
+    transform: translateX(-4px);
+}
+
+/* FOUNDER WINDOW SCROLL */
+
+.mhs-founder-overlay {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mhs-founder-card {
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #b89545 #171717;
+    outline: none;
+}
+
+/* FOUNDER SCROLLBAR */
+
+.mhs-founder-card::-webkit-scrollbar {
+    width: 7px;
+}
+
+.mhs-founder-card::-webkit-scrollbar-track {
+    background: #171717;
+    border-radius: 10px;
+}
+
+.mhs-founder-card::-webkit-scrollbar-thumb {
+    background: #b89545;
+    border-radius: 10px;
+}
+
+/* HEADER BUTTONS */
+
+.mhs-header-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    width: 100%;
+    margin-top: 20px;
+    padding-right: 20px;
+}
+
+.mhs-nav-button {
+    cursor: pointer;
+}
+
+/* تحسين وضوح وحجم خطوط نافذة المؤسس */
+
+.mhs-founder-card {
+    font-family: 'Cairo', sans-serif;
+    font-size: 19px;
+    line-height: 2;
+}
+
+.mhs-founder-label {
+    font-size: 17px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.mhs-founder-card h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 20px 0 8px;
+}
+
+.mhs-founder-role {
+    font-size: 22px;
+    font-weight: 600;
+    color: #eeeeee;
+}
+
+.mhs-founder-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.mhs-founder-info>div {
+    padding: 20px 24px;
+    border-right: 5px solid #d6b56d;
+    border-radius: 10px;
+    background: rgba(130, 130, 170, 0.25);
+    text-align: right;
+}
+
+.mhs-founder-info span {
+    display: block;
+    color: #e2c783;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.mhs-founder-info strong {
+    display: block;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.mhs-founder-message {
+    margin-top: 28px;
+    padding: 25px;
+    background: rgba(130, 130, 170, 0.22);
+    border-radius: 14px;
+    text-align: right;
+}
+
+.mhs-founder-message h3 {
+    color: #e2c783;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.mhs-founder-message p {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 2.1;
+}
+
+.mhs-founder-signature {
+    display: block;
+    margin-top: 25px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #e2c783;
+    text-align: center;
+}
+
+/* ضبط الخطوط على الشاشات الصغيرة */
+@media (max-width: 600px) {
+    .mhs-founder-card h2 {
+        font-size: 29px;
+    }
+
+    .mhs-founder-role {
+        font-size: 18px;
+    }
+
+    .mhs-founder-info span {
+        font-size: 17px;
+    }
+
+    .mhs-founder-info strong {
+        font-size: 18px;
+    }
+
+    .mhs-founder-message h3 {
+        font-size: 23px;
+    }
+
+    .mhs-founder-message p {
+        font-size: 18px;
+    }
+}
+
+/* تحسين حجم نافذة نبذة المؤسس */
+
+.mhs-founder-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.82);
+}
+
+.mhs-founder-overlay.active {
+    display: flex;
+}
+
+.mhs-founder-card {
+    position: relative;
+    width: min(950px, 94vw);
+    max-width: 950px;
+    max-height: 92vh;
+    min-height: 80vh;
+    padding: 45px 55px;
+    margin: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    border-radius: 22px;
+    scrollbar-width: thin;
+    scrollbar-color: #d6b56d #242424;
+}
+
+/* مساحة أفضل بين المعلومات */
+
+.mhs-founder-info {
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.mhs-founder-info>div {
+    padding: 22px 28px;
+    min-height: 105px;
+}
+
+/* رسالة المؤسس */
+
+.mhs-founder-message {
+    margin-top: 30px;
+    padding: 28px;
+}
+
+/* شكل شريط التمرير */
+
+.mhs-founder-card::-webkit-scrollbar {
+    width: 9px;
+}
+
+.mhs-founder-card::-webkit-scrollbar-track {
+    background: #242424;
+    border-radius: 10px;
+}
+
+.mhs-founder-card::-webkit-scrollbar-thumb {
+    background: #d6b56d;
+    border-radius: 10px;
+}
+
+/* الشاشات الصغيرة */
+
+@media (max-width: 600px) {
+    .mhs-founder-overlay {
+        padding: 10px;
+    }
+
+    .mhs-founder-card {
+        width: 96vw;
+        max-height: 94vh;
+        min-height: 85vh;
+        padding: 35px 18px;
+    }
+
+    .mhs-founder-info>div {
+        padding: 17px;
+    }
+}
+
+/* زر الرجوع يظهر عند النزول */
+a.back-button {
+    position: fixed !important;
+    top: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(-15px) !important;
+    z-index: 99999 !important;
+
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+
+    transition: opacity 0.3s ease, transform 0.3s ease,
+        visibility 0.3s ease !important;
+}
+
+a.back-button.show-back-button {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(-50%) translateY(0) !important;
 }

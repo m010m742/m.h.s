@@ -31,7 +31,7 @@
                 <source src="videos/intro-cars.mp4" type="video/mp4">
             </video>
 
-            <button id="skipIntro">SKIP</button>
+            <button id="skipIntro" type="button">SKIP</button>
 
         </div>
 
@@ -41,9 +41,33 @@
     <main id="mainWebsite">
 
         <header class="header">
+
             <h2>M.H.S <span>MOTOR</span></h2>
+
+            <div class="mhs-header-buttons">
+
+                <button class="mhs-nav-button" id="openSearch" type="button">
+                    <span>⌕</span> بحث
+                </button>
+
+                <button class="mhs-nav-button" id="openFounder" type="button">
+                    نبذة عن المؤسس
+                </button>
+
+            </div>
+
         </header>
 
+        <!-- SEARCH PANEL -->
+        <div class="mhs-search-panel" id="searchPanel">
+
+            <input type="search" id="companySearch" placeholder="ابحث عن شركة سيارات..." autocomplete="off">
+
+            <p id="searchMessage">اكتب اسم الشركة للبحث عنها</p>
+
+        </div>
+
+        <!-- HERO -->
         <section class="hero">
 
             <div class="hero-content">
@@ -67,7 +91,6 @@
 
             </div>
 
-
             <div class="hero-bottom">
                 <span>PERFORMANCE</span>
                 <span>DESIGN</span>
@@ -76,6 +99,7 @@
 
         </section>
 
+        <!-- COMPANIES -->
         <section class="companies" id="companies">
 
             <h2>شركات السيارات</h2>
@@ -84,22 +108,28 @@
                 اختر الشركة لاكتشاف عالمها وتاريخها
             </p>
 
-            <div class="companies-grid">
+            <div class="companies-grid" id="companiesGrid">
+
                 <a href="mercedes.html" style="text-decoration: none; color: inherit;">
                     <div class="company-card">
                         <img src="images/mercedes.png.jpeg" alt="Mercedes-Benz">
                         <h3>MERCEDES-BENZ</h3>
                     </div>
                 </a>
-                <div class="company-card">
-                    <img src="images/bmw.png.jpeg" alt="BMW">
-                    <h3>BMW</h3>
-                </div>
 
-                <div class="company-card">
-                    <img src="images/toyota.png.jpeg" alt="Toyota">
-                    <h3>TOYOTA</h3>
-                </div>
+                <a href="bmw.html" style="text-decoration: none; color: inherit;">
+                    <div class="company-card">
+                        <img src="images/bmw.png.jpeg" alt="BMW">
+                        <h3>BMW</h3>
+                    </div>
+                </a>
+
+                <a href="toyota.html" style="text-decoration: none; color: inherit;">
+                    <div class="company-card">
+                        <img src="images/toyota.png.jpeg" alt="Toyota">
+                        <h3>TOYOTA</h3>
+                    </div>
+                </a>
 
                 <div class="company-card">
                     <img src="images/honda.png.jpeg" alt="Honda">
@@ -110,6 +140,71 @@
 
         </section>
 
+        <!-- FOUNDER MODAL -->
+        <div class="mhs-founder-overlay" id="founderOverlay" aria-hidden="true">
+
+            <div class="mhs-founder-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="founderTitle">
+
+                <button class="mhs-close-button" id="closeFounder" type="button" aria-label="إغلاق">×</button>
+
+                <div class="mhs-founder-icon">M.H.S</div>
+
+                <span class="mhs-founder-label">ABOUT THE FOUNDER</span>
+
+                <h2 id="founderTitle">محمود حمدي</h2>
+
+                <p class="mhs-founder-role">
+                    مؤسس ومطوّر M.H.S MOTOR
+                </p>
+
+                <div class="mhs-founder-info">
+
+                    <div>
+                        <span>الجنسية</span>
+                        <strong>مصري 🇪🇬</strong>
+                    </div>
+
+                    <div>
+                        <span>الصف الدراسي</span>
+                        <strong>الأول الثانوي الأزهري – نظام البكالوريا</strong>
+                    </div>
+
+                    <div>
+                        <span>الهوايات</span>
+                        <strong>تعلم البرمجة وتطوير المواقع</strong>
+                    </div>
+
+                    <div>
+                        <span>الاهتمامات</span>
+                        <strong>التكنولوجيا، التصميم، وعالم السيارات</strong>
+                    </div>
+
+                </div>
+
+                <div class="mhs-founder-message">
+
+                    <h3>رسالة المؤسس</h3>
+
+                    <p>
+                        بدأت فكرة M.H.S MOTOR من شغفي بعالم السيارات
+                        ورغبتي في تقديم موقع يجمع تاريخ أشهر شركات السيارات
+                        وأبرز موديلاتها بطريقة مميزة وسهلة للزوار.
+
+                        وأسعى باستمرار إلى تعلم البرمجة وتطوير مهاراتي
+                        وتحويل أفكاري إلى مشاريع حقيقية.
+                    </p>
+
+                </div>
+
+                <span class="mhs-founder-signature">
+                    M.H.S MOTOR © 2026
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
         <footer class="footer">
             <p>M.H.S MOTOR © 2026</p>
         </footer>
