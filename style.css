@@ -1226,3 +1226,17 @@ a.back-button.show-back-button {
     pointer-events: auto !important;
     transform: translateX(-50%) translateY(0) !important;
 }
+
+a.back-button {
+    width: fit-content !important;
+    min-width: unset !important;
+    padding: 7px 16px !important;
+
+    font-size: 13px !important;
+    font-weight: 500 !important;
+
+    border: 1px solid #d6b56d !important;
+    border-radius: 7px !important;
+
+    box-shadow: 0 2px 8px rgba(214, 181, 109, 0.12) !important;
+}
