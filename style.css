@@ -1240,3 +1240,12 @@ a.back-button {
 
     box-shadow: 0 2px 8px rgba(214, 181, 109, 0.12) !important;
 }
+
+/* تصغير صور السيارات داخل صفحات الشركات فقط */
+.companies-grid:has(.car-info) .company-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
