@@ -11,7 +11,7 @@ function getSafeImageUrl(url) {
     if (!url || typeof url !== "string") return "";
 
     try {
-        const parsedUrl = new URL(url, window.location.origin);
+        const parsedUrl = new URL(url, window.location.href);
 
         if (
             parsedUrl.protocol === "https:" ||
