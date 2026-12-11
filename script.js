@@ -548,7 +548,7 @@ async function loadCompanies() {
         card.className = "car-card";
 
         const image = document.createElement("img");
-        image.src = getSafeImageUrl(company.image);
+        image.src = new URL(company.image, document.baseURI).href;
         image.alt = company.name;
         image.loading = "lazy";
 
