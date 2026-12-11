@@ -8,6 +8,7 @@
     <title>BMW | M.H.S MOTOR</title>
 
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -250,14 +251,14 @@
 
         <h2>موديلات BMW</h2>
 
-        <div class="companies-grid">
+        <div class="companies-grid" id="bmwCarsGrid">
 
             <!-- CAR 1 -->
             <div class="company-card">
 
-                <img src="images/bmw-3-15-1929.jpg" alt="BMW 3/15" loading="lazy" decoding="async">
+                <img src="images/bmw-3-15-1929.jpg.jpeg" alt="BMW 3/15" loading="lazy" decoding="async">
 
-                <p>BMW 3/15</p>
+                <h3>BMW 3/15</h3>
                 <p>1929</p>
 
                 <div class="car-info">
@@ -275,14 +276,15 @@
                     <p>أهم إنجاز: أول سيارة إنتاجية تحمل علامة BMW</p>
 
                 </div>
+
             </div>
 
             <!-- CAR 2 -->
             <div class="company-card">
 
-                <img src="images/bmw-328-1936.jpg" alt="BMW 328" loading="lazy" decoding="async">
+                <img src="images/bmw-328-1936-jpg.jpeg" alt="BMW 328" loading="lazy" decoding="async">
 
-                <p>BMW 328</p>
+                <h3>BMW 328</h3>
                 <p>1936</p>
 
                 <div class="car-info">
@@ -300,14 +302,15 @@
                     <p>أهم إنجاز: حققت نجاحاً كبيراً في سباقات السيارات وأصبحت من أشهر سيارات BMW الكلاسيكية</p>
 
                 </div>
+
             </div>
 
             <!-- CAR 3 -->
             <div class="company-card">
 
-                <img src="images/bmw-507-1956.jpg" alt="BMW 507" loading="lazy" decoding="async">
+                <img src="images/bmw-507-1956.jpg.jpeg" alt="BMW 507" loading="lazy" decoding="async">
 
-                <p>BMW 507</p>
+                <h3>BMW 507</h3>
                 <p>1956</p>
 
                 <div class="car-info">
@@ -325,14 +328,15 @@
                     <p>أهم إنجاز: أصبحت من أكثر سيارات BMW الكلاسيكية تميزاً وندرة</p>
 
                 </div>
+
             </div>
 
             <!-- CAR 4 -->
             <div class="company-card">
 
-                <img src="images/bmw-m3-2025.jpg" alt="BMW M3 Competition 2025" loading="lazy" decoding="async">
+                <img src="images/bmw-m3-2025.jpg.jpeg" alt="BMW M3 Competition 2025" loading="lazy" decoding="async">
 
-                <p>BMW M3 Competition</p>
+                <h3>BMW M3 Competition</h3>
                 <p>2025</p>
 
                 <div class="car-info">
@@ -351,28 +355,32 @@
                     <p>أهم ميزة: تجمع بين الاستخدام اليومي والأداء الرياضي العالي</p>
 
                 </div>
+
             </div>
 
             <!-- CAR 5 -->
             <div class="company-card">
 
-                <img src="images/bmw-i3-2027.jpg" alt="BMW i3 2027" loading="lazy" decoding="async">
+                <img src="images/bmw-i3-2027.jpg.jpeg" alt="BMW i3 50 xDrive" loading="lazy" decoding="async">
+
+                <h3>BMW i3 50 xDrive</h3>
+                <p>2027</p>
 
                 <div class="car-info">
 
-                    <h3>BMW i3 50 xDrive</h3>
+                    <h3>معلومات السيارة</h3>
 
-                    <p><strong>سنة الموديل:</strong> 2027</p>
-                    <p><strong>الشركة المصنعة:</strong> BMW</p>
-                    <p><strong>فئة السيارة:</strong> سيدان كهربائية</p>
-                    <p><strong>نوع الوقود:</strong> كهرباء بالكامل</p>
-                    <p><strong>نظام المحركات:</strong> محركات كهربائية مع دفع رباعي xDrive حسب النسخة</p>
-                    <p><strong>القوة:</strong> المواصفات النهائية تعتمد على النسخة والسوق</p>
-                    <p><strong>سعة المحرك:</strong> لا تنطبق على السيارات الكهربائية</p>
-                    <p><strong>سعة البطارية:</strong> تختلف حسب النسخة النهائية</p>
-                    <p><strong>المدى الكهربائي:</strong> يجب اعتماد الرقم الرسمي المعلن للنسخة المعروضة</p>
-                    <p><strong>نظام الدفع:</strong> xDrive رباعي حسب النسخة</p>
-                    <p><strong>أهم ميزة:</strong> تمثل توجه BMW نحو الجيل الجديد من السيارات الكهربائية</p>
+                    <p>سنة الموديل: 2027</p>
+                    <p>الشركة المصنعة: BMW</p>
+                    <p>فئة السيارة: سيدان كهربائية</p>
+                    <p>نوع الوقود: كهرباء بالكامل</p>
+                    <p>نظام المحركات: محركات كهربائية مع دفع رباعي xDrive حسب النسخة</p>
+                    <p>القوة: المواصفات النهائية تعتمد على النسخة والسوق</p>
+                    <p>سعة المحرك: لا تنطبق على السيارات الكهربائية</p>
+                    <p>سعة البطارية: تختلف حسب النسخة النهائية</p>
+                    <p>المدى الكهربائي: يعتمد على الرقم الرسمي للنسخة المعروضة</p>
+                    <p>نظام الدفع: xDrive رباعي حسب النسخة</p>
+                    <p>أهم ميزة: تمثل توجه BMW نحو الجيل الجديد من السيارات الكهربائية</p>
 
                 </div>
 
@@ -381,6 +389,7 @@
         </div>
 
     </section>
+
     <script src="script.js"></script>
 
 </body>
